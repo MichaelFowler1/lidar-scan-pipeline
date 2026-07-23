@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/lidar-scan-pipeline/metadata.schema.json",
+  "title": "Per-object LiDAR scan metadata",
+  "description": "Metadata for one published 360 object scan. Machine fields are filled by stray_convert.py; human fields (object attributes, capture conditions) must be edited before publishing.",
+  "type": "object",
+  "required": ["schema_version", "object_id", "object", "capture_conditions", "camera_intrinsics", "license"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {"type": "string", "const": "1.0.0"},
+    "object_id": {"type": "string", "description": "Unique slug, matches the dataset folder name."},
+    "object": {
+      "type": "object",
+      "required": ["category", "material", "deformable"],
+      "additionalProperties": false,
+      "properties": {
+        "category": {"type": "string", "description": "e.g. mug, shoe, plush_toy"},
+        "material": {"type": "string", "description": "e.g. ceramic, fabric, metal, plastic"},
+        "deformable": {"type": ["boolean", "null"], "description": "true if the object changes shape when handled"},
+        "approx_size_cm": {
+          "type": ["array", "null"],
+          "items": {"type": "number"},
+          "minItems": 3, "maxItems": 3,
+          "description": "[length, width, height] bounding box in cm"
+        },
+        "notes": {"type": "string"}
+      }
+    },
+    "capture_conditions": {
+      "type": "object",
+      "required": ["lighting", "background"],
+      "additionalProperties": false,
+      "properties": {
+        "lighting": {"type": "string", "description": "e.g. indoor diffuse, daylight, studio softbox"},
+        "background": {"type": "string", "description": "e.g. turntable black cloth, wooden desk"},
+        "device": {"type": "string"},
+        "capture_style": {"type": "string", "description": "e.g. handheld 360 orbit, turntable"}
+      }
+    },
+    "camera_intrinsics": {
+      "type": "object",
+      "required": ["rgb", "depth"],
+      "additionalProperties": false,
+      "properties": {
+        "rgb": {"$ref": "#/$defs/intrinsics"},
+        "depth": {"$ref": "#/$defs/intrinsics"}
+      }
+    },
+    "frames": {
+      "type": "object",
+      "properties": {"count": {"type": "integer", "minimum": 1}}
+    },
+    "metric_check": {
+      "type": "object",
+      "description": "Verification that the reconstruction reproduces real-world scale, by comparing one rigid dimension in the mesh against a tape measurement.",
+      "required": ["dimension", "mesh_cm", "tape_cm"],
+      "additionalProperties": false,
+      "properties": {
+        "dimension": {"type": "string", "description": "what was measured, e.g. 'bar length, endpoint to endpoint'"},
+        "mesh_cm": {"type": "number"},
+        "tape_cm": {"type": "number"},
+        "error_pct": {"type": "number"}
+      }
+    },
+    "license": {"type": "string", "const": "CC-BY-4.0"},
+    "provenance": {
+      "type": "object",
+      "properties": {
+        "pipeline": {"type": "string"},
+        "internal_format_version": {"type": "string"},
+        "attribution": {"type": "string"}
+      }
+    }
+  },
+  "$defs": {
+    "intrinsics": {
+      "type": "object",
+      "required": ["fx", "fy", "cx", "cy", "width", "height"],
+      "additionalProperties": false,
+      "properties": {
+        "fx": {"type": "number"}, "fy": {"type": "number"},
+        "cx": {"type": "number"}, "cy": {"type": "number"},
+        "width": {"type": "integer"}, "height": {"type": "integer"}
+      }
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0.0",
+  "object_id": "ceramic_mug_blue_01",
+  "object": {
+    "category": "mug",
+    "material": "ceramic",
+    "deformable": false,
+    "approx_size_cm": [12.0, 9.0, 10.5],
+    "notes": "Glazed, slight specular highlights on the rim."
+  },
+  "capture_conditions": {
+    "lighting": "indoor diffuse (north-facing window, overcast)",
+    "background": "matte black turntable cloth",
+    "device": "iPhone 15 Pro (LiDAR) via Stray Scanner",
+    "capture_style": "handheld 360 orbit, ~1 rev over 20 s"
+  },
+  "camera_intrinsics": {
+    "rgb": {"fx": 1590.2, "fy": 1590.2, "cx": 960.0, "cy": 720.0, "width": 1920, "height": 1440},
+    "depth": {"fx": 212.0, "fy": 212.0, "cx": 128.0, "cy": 96.0, "width": 256, "height": 192}
+  },
+  "frames": {"count": 214},
+  "license": "CC-BY-4.0",
+  "provenance": {"pipeline": "stray_convert.py", "internal_format_version": "1.0.0"}
+}

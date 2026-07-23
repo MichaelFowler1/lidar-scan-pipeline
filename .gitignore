@@ -1,0 +1,30 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Captured and generated data. Regenerate with the pipeline, or download the
+# published dataset from Zenodo. None of this belongs in the repo.
+raw/*/
+processed/*/
+dataset/*/
+release/
+renders/*.png
+samples/*.ply
+!**/.gitkeep
+
+# Keep the dataset-level documents, which are small and worth versioning
+!dataset/README.md
+!dataset/DATASHEET.md
+
+# nerfstudio training outputs
+outputs/
+wandb/
+
+# editor / OS
+.DS_Store
+.idea/
+.vscode/
+
+# redundant: the CC-BY text lives at LICENSE-DATA-CC-BY-4.0.txt
+dataset/LICENSE
