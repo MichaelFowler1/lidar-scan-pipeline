@@ -37,6 +37,13 @@ DATASET = ROOT / "dataset"
 RELEASE = ROOT / "release"
 ANSWERS = ROOT / "datasheet_answers.toml"
 
+# Zenodo identifiers. The CONCEPT DOI is stable across every release and always
+# resolves to the newest version, so it is the one to cite and the only one safe
+# to hardcode here. Each release also mints its own version DOI, but that is not
+# known until the draft exists, so documents point at the concept DOI and let
+# the Zenodo record list the per-version ones.
+CONCEPT_DOI = "10.5281/zenodo.21499802"
+
 LOAD_SNIPPET = '''```python
 import json
 import numpy as np
@@ -142,10 +149,10 @@ Everyday objects captured as posed RGB-D sequences with an unmodified
 object is a complete 360° orbit with per-frame camera poses, per-frame
 intrinsics, LiDAR depth, and per-pixel confidence.
 
-> **This is a v0.1 pilot, and it is not a training set.** Four objects is orders
-> of magnitude short of what any data-driven model needs. It is intended for
-> per-scene reconstruction methods, for validating RGB-D loaders and pipelines,
-> and for depth super-resolution/completion work. See
+> **This is an early pilot, and it is not a training set.** {len(bundles)}
+> objects is orders of magnitude short of what any data-driven model needs. It is
+> intended for per-scene reconstruction methods, for validating RGB-D loaders and
+> pipelines, and for depth super-resolution/completion work. See
 > [DATASHEET.md](DATASHEET.md) for the full statement of intended and
 > inappropriate uses.
 
@@ -327,9 +334,22 @@ quality assessment and are not ground truth.</p>
 
 
 # ------------------------------------------------------- Hugging Face card --
-def build_hf_card(bundles, version: str) -> str:
+def build_hf_card(bundles, version: str, concept_doi: str) -> str:
+    """Dataset card for the Hugging Face mirror.
+
+    No `configs:` block on purpose. The data is per-object directories of PNG,
+    JPEG and PLY files, which is not a layout the dataset viewer can parse.
+    Declaring a config it cannot load produces a broken viewer rather than no
+    viewer, so this ships as a plain file repository.
+    """
     n_frames = sum(b["meta"]["frames"]["count"] for b in bundles)
-    ids = "\n".join(f"  - {b['id']}" for b in bundles)
+    total = sum(b["bytes"] for b in bundles)
+    rows = ["| object | category | frames | metric error |", "|---|---|---|---|"]
+    for b in bundles:
+        mc = b["meta"].get("metric_check")
+        rows.append(f"| `{b['id']}` | {b['meta']['object']['category']} "
+                    f"| {b['meta']['frames']['count']} "
+                    f"| {mc['error_pct']:+.1f}% |")
     return f"""---
 license: cc-by-4.0
 pretty_name: iPhone LiDAR 360 Object Scans (pilot)
@@ -345,29 +365,61 @@ tags:
   - stray-scanner
   - object-scan
   - depth-completion
+  - depth-super-resolution
   - 3d-reconstruction
+  - novel-view-synthesis
   - point-cloud
-configs:
-  - config_name: default
-    data_files: data/**
 ---
 
-# iPhone LiDAR 360° Object Scans — pilot v{version}
+# iPhone LiDAR 360° RGB-D Object Scans (pilot v{version})
 
-{len(bundles)} everyday objects captured as posed RGB-D sequences with an
-unmodified iPhone 13 Pro, handheld, in ordinary rooms. {n_frames:,} frames.
+{len(bundles)} everyday objects, each captured as a full 360° handheld orbit with
+an unmodified iPhone 13 Pro using the Stray Scanner app. {n_frames:,} frames,
+{human(total)}. Every frame carries colour, LiDAR depth in millimetres, an ARKit
+confidence map, and a 6-DoF camera pose with its own intrinsics.
 
-Objects:
-{ids}
+{chr(10).join(rows)}
 
-> **Not a training set.** Four objects is orders of magnitude short of what a
-> data-driven model needs. Intended for per-scene reconstruction, loader and
-> pipeline validation, and depth super-resolution/completion research.
+Metric error is the reconstruction measured against a physical measurement of one
+rigid dimension on the real object.
 
-Full documentation, conventions, a five-minute loading example and the complete
-datasheet are in `README.md` and `DATASHEET.md` alongside the data. The
-authoritative, citable copy of this release is the Zenodo record; this is a
-mirror.
+## Not a training set
+
+{len(bundles)} objects and roughly a thousand frames is nowhere near what a
+data-driven model needs, and the set cannot support category-level claims either,
+since every category has a single instance. It is meant for per-scene
+reconstruction and novel-view synthesis, for checking RGB-D loaders against
+conventions that were established empirically instead of assumed, and for depth
+super-resolution and completion, where each frame pairs a 1920x1440 colour image
+with a 256x192 depth map and confidence mask from the same optical axis.
+
+Seven objects were captured and three were dropped for poor reconstruction, so
+any accuracy figure computed here is an optimistic bound rather than a typical
+case. `DATASHEET.md` explains all of that in full.
+
+## Conventions
+
+Camera axes are OpenCV, so `+X` right, `+Y` down, `+Z` forward. Poses are
+`camera_to_world`, 4x4 row-major, in a gravity-aligned metric world with `+Y` up.
+Depth is uint16 millimetres where `0` means no return. Use the per-frame
+intrinsics in `trajectory.json` rather than the static matrix, because autofocus
+shifts the focal length by up to about 2.5% inside a single capture.
+
+`README.md` has the full format reference and a five-minute loading example that
+back-projects one frame to a world-space point cloud.
+
+## Citation
+
+The Zenodo record is the authoritative, citable copy. This is a mirror.
+
+```
+Fowler, Michael (2026). iPhone LiDAR 360° RGB-D Object Scans (pilot)
+[Data set]. Zenodo. https://doi.org/{concept_doi}
+```
+
+Concept DOI [{concept_doi}](https://doi.org/{concept_doi}) always resolves to the
+latest version. The Zenodo record lists a separate DOI for each individual
+release if you need to pin one exactly.
 """
 
 
@@ -404,7 +456,8 @@ def main() -> None:
     (zen / "zenodo.json").write_text(
         json.dumps(build_zenodo_metadata(bundles, version), indent=2),
         encoding="utf-8")
-    (hf / "README.md").write_text(build_hf_card(bundles, version), encoding="utf-8")
+    (hf / "README.md").write_text(
+        build_hf_card(bundles, version, CONCEPT_DOI), encoding="utf-8")
     if (DATASET / "DATASHEET.md").exists():
         shutil.copyfile(DATASET / "DATASHEET.md", hf / "DATASHEET.md")
 

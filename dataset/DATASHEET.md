@@ -2,9 +2,9 @@
 
 Following *Datasheets for Datasets* (Gebru et al., 2021).
 
-**Version:** 0.1.0 ·
-**Objects:** 4 · **Frames:** 1,019 · **Total size:** 1.07 GB ·
-**Licence:** CC-BY-4.0 · **Generated:** 2026-07-22
+**Version:** 0.2.0 ·
+**Objects:** 5 · **Frames:** 1,359 · **Total size:** 1.40 GB ·
+**Licence:** CC-BY-4.0 · **Generated:** 2026-07-24
 
 > The factual sections of this document are generated directly from the packaged
 > bundles by `scripts/make_datasheet.py`. Re-run it whenever an object is added
@@ -41,7 +41,7 @@ delivered as a sequence of posed RGB-D frames. One object per bundle directory.
 
 **How many instances are there?**
 
-4 objects, 1,019 frames in total, 1.07 GB on disk.
+5 objects, 1,359 frames in total, 1.40 GB on disk.
 
 | Object | Category | Material | Frames | Size (cm) | Metric error | Bundle |
 |---|---|---|---|---|---|---|
@@ -49,6 +49,7 @@ delivered as a sequence of posed RGB-D frames. One object per bundle directory.
 | `creatine_tub_01` | supplement_container | HDPE plastic tub with black polypropylene screw lid, matte body | 257 | 10.9 × 10.9 × 15 | +2.7 % | 290 MB |
 | `dumbbell_spinlock_01` | dumbbell | chrome-plated steel bar with cast-iron plates | 253 | 53.1 × 19 × 19 | -5.0 % | 266 MB |
 | `glasses_case_01` | glasses_case | black semi-rigid moulded case | 262 | 17.8 × 6.3 × 3.6 | -3.8 % | 236 MB |
+| `xbox_controller_01` | game_controller | matte white plastic housing with textured grip panels | 340 | 15.2 × 10.7 × 3.7 | +3.0 % | 325 MB |
 
 Materials are deliberately varied rather than uniformly easy. The set spans
 matte plastic, painted metal, dark IR-absorbing moulded plastic, and one
@@ -135,13 +136,15 @@ this sensor at this working distance.
 
 Objects were chosen opportunistically from household items, subject to the constraints the sensor imposes. This is a convenience sample, not a representative one.
 
-The published objects are also a SELECTED sample, and this materially affects how the set should be read. Seven objects were captured; three were excluded after processing because they did not reconstruct acceptably:
+The published objects are also a SELECTED sample, and this materially affects how the set should be read. Ten objects were captured and five were excluded after processing, so half of everything attempted did not make it in.
 
-* a trigger spray bottle — glossy plastic over translucent liquid, on a glossy hardwood floor. Fused into a featureless blob with the trigger handle lost. * a paperback book — thin, flat, sharp-edged and dark. Depth smoothing rounded its edges away; reconstructed proportions (13.4 x 12.9 x 4.3 cm) bore little relation to a paperback's true shape. * a small white container, roughly 9 cm on its longest axis. Reconstructed 10.6 cm, an error of +17.8 %, failing the +/-5 % acceptance gate.
+Four of the five failed on object properties rather than technique. All four passed capture screening with full 360 degree azimuth coverage and high depth confidence:
 
-None of these was a capture error. All three passed capture screening with full 360 degree azimuth coverage and high depth confidence. They failed on object properties: specularity and translucency, thin flat geometry with sharp edges, and insufficient size relative to the depth resolution.
+* a trigger spray bottle, glossy plastic over translucent liquid on a glossy hardwood floor. Fused into a featureless blob with the trigger handle lost. * a paperback book, thin and flat with sharp edges and a dark cover. Depth smoothing rounded the edges away, and the reconstructed proportions (13.4 x 12.9 x 4.3 cm) bore little relation to a paperback's true shape. * a small white container, roughly 9 cm on its longest axis. Reconstructed at 10.6 cm, an error of +17.8 %, failing the +/-5 % gate. * a small cardboard carton, 12.7 cm on its longest side. Chunky enough to survive as a recognisable object, but every corner and edge was rounded off by depth smoothing, and it measured 13.5 cm for an error of +6.1 %.
 
-Read the published objects as the subset this sensor handles well — chunky, opaque, larger than roughly 15 cm — and not as evidence that the method works on arbitrary household objects.
+The fifth was a capture-geometry failure and is worth separating out. A dark ceramic mug was orbited too steeply, at a mean camera elevation of 49 degrees and up to 87 degrees, close to straight down. Its vertical walls were only ever seen at a grazing angle, so they returned poor depth and the reconstructed height came out at 6.9 cm against a true 11.4 cm. That one is a technique error, not a statement about mugs, and orbiting nearer the object's own height would likely fix it.
+
+Read the published objects as the subset this sensor handles well, meaning chunky, opaque, larger than roughly 15 cm and without sharp corners, and not as evidence that the method works on arbitrary household objects.
 
 | Object | Lighting | Background | Capture |
 |---|---|---|---|
@@ -149,6 +152,7 @@ Read the published objects as the subset this sensor handles well — chunky, op
 | `creatine_tub_01` | indoor daylight, warm interior light | patterned green and red wool rug, hardwood floor edge | handheld 360 orbit at ~0.43 m, single pass |
 | `dumbbell_spinlock_01` | indoor, warm ceiling light, evening | patterned red wool rug, hardwood floor edge | handheld 360 orbit at ~0.5 m, single pass |
 | `glasses_case_01` | indoor daylight from a window, warm interior light | oak hardwood floor | handheld 360 orbit at ~0.51 m, single pass |
+| `xbox_controller_01` | indoor daylight, warm interior light | patterned red wool rug, hardwood floor edge | handheld 360 orbit at ~0.48 m, single pass |
 
 **Over what timeframe was it collected?**
 
@@ -198,8 +202,9 @@ version and settings that produced it in `provenance.json`.
 | `creatine_tub_01` | long axis, base to top of lid (hand measurement) | 15.4 cm | 15.0 cm | +2.7 % |
 | `dumbbell_spinlock_01` | bar length, end cap to end cap (hand measurement) | 53.1 cm | 55.9 cm | -5.0 % |
 | `glasses_case_01` | long axis (hand measurement) | 17.1 cm | 17.8 cm | -3.8 % |
+| `xbox_controller_01` | overall length (hand measurement) | 15.7 cm | 15.2 cm | +3.0 % |
 
-Every object is checked against a physical measurement of one rigid dimension. Signed error spans -5.0 % to +2.7 % (mean absolute 3.7 %), and 3 of 4 objects reconstruct **short** of the measured size. The largest deviation is `dumbbell_spinlock_01` at -5.0 %, whose measured dimension terminates in specular chrome that returns no depth. Treat these as the observed spread on a handful of objects, not as a calibrated offset to correct for: the error is not constant, and with this few objects its dependence on material and geometry is suggestive rather than established. Hand measurements were taken with a LiDAR-based phone app, which shares a sensing modality with the capture itself and so is not a fully independent reference.
+Every object is checked against a physical measurement of one rigid dimension. Signed error spans -5.0 % to +3.0 % (mean absolute 3.6 %), and 3 of 5 objects reconstruct **short** of the measured size. The largest deviation is `dumbbell_spinlock_01` at -5.0 %, whose measured dimension terminates in specular chrome that returns no depth. Treat these as the observed spread on a handful of objects, not as a calibrated offset to correct for: the error is not constant, and with this few objects its dependence on material and geometry is suggestive rather than established. Hand measurements were taken with a LiDAR-based phone app, which shares a sensing modality with the capture itself and so is not a fully independent reference.
 
 Depth scale was additionally verified without any physical reference: holding
 the camera trajectory at its true metric scale and sweeping a multiplier over
@@ -246,7 +251,7 @@ The objects are inanimate household items and the risk of direct harm is low. Th
 
 First, this is a convenience sample from one household, one operator, one device and a small number of lighting conditions. Methods tuned on it may not transfer, and it cannot support claims about performance "in the wild".
 
-Second, and easier to miss: the objects were selected for reconstructing well. Three of seven captured objects were dropped for poor reconstruction. Any accuracy figure computed on this set is therefore an optimistic bound, not a typical case, and should be reported as such.
+Second, and easier to miss: the objects were selected for reconstructing well. Five of ten captured objects were dropped, so half of everything attempted was discarded. Any accuracy figure computed on this set is therefore an optimistic bound, not a typical case, and should be reported as such.
 
 ---
 
@@ -254,19 +259,21 @@ Second, and easier to miss: the objects were selected for reconstructing well. T
 
 **How is it distributed?**
 
-Distributed through two channels. Zenodo holds the archival, citable record and mints the DOI that should be used in citations. Hugging Face Datasets carries a mirror for discoverability and convenient loading. Both hold identical content; if they ever disagree, Zenodo is authoritative.
-
-Each object is published as its own self-contained archive rather than one combined download, so a consumer can take only the objects they need. Every bundle carries its own README, LICENSE and SHA256SUMS and is usable in isolation. This datasheet and the accompanying writeup apply to the release as a whole.
-
-Zenodo mints two identifiers. The CONCEPT DOI always resolves to the most recent version and is the one to cite when referring to the dataset in general. The VERSION DOI names one specific release, and is the one to cite for exact reproducibility.
-
-Concept DOI (all versions): 10.5281/zenodo.21499802 Version DOI (pilot v0.1.0): 10.5281/zenodo.21499803 Hugging Face mirror: not yet created
-
-Cite this dataset as:
-
-Fowler, Michael (2026). iPhone LiDAR 360° RGB-D Object Scans (pilot) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.21499802
-
-To cite this pilot release specifically, substitute the version DOI https://doi.org/10.5281/zenodo.21499803
+> **UNANSWERED —** paste the v0.2.0 version DOI below once the new Zenodo version draft exists. The concept DOI never changes, but each release mints its own version DOI, and a datasheet must not claim one that does not resolve. Zenodo reserves the DOI on the draft before publishing, so fill it in and regenerate before going public.
+>
+> Distributed through two channels. Zenodo holds the archival, citable record and mints the DOI that should be used in citations. Hugging Face Datasets carries a mirror for discoverability and convenient loading. Both hold identical content; if they ever disagree, Zenodo is authoritative.
+>
+> Each object is published as its own self-contained archive rather than one combined download, so a consumer can take only the objects they need. Every bundle carries its own README, LICENSE and SHA256SUMS and is usable in isolation. This datasheet and the accompanying writeup apply to the release as a whole.
+>
+> Zenodo mints two identifiers. The CONCEPT DOI always resolves to the most recent version and is the one to cite when referring to the dataset in general. The VERSION DOI names one specific release, and is the one to cite for exact reproducibility.
+>
+> Concept DOI (all versions): 10.5281/zenodo.21499802 Version DOI (v0.2.0): <reserve on the new-version draft> Version DOI (v0.1.0 pilot): 10.5281/zenodo.21499803 Hugging Face mirror: not yet created
+>
+> Cite this dataset as:
+>
+> Fowler, Michael (2026). iPhone LiDAR 360° RGB-D Object Scans (pilot) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.21499802
+>
+> To cite this pilot release specifically, substitute the version DOI https://doi.org/10.5281/zenodo.21499803
 
 **Licence**
 
@@ -291,7 +298,7 @@ Maintained by the creator, Michael Fowler, independently and with no institution
 
 **Will it be updated?**
 
-Yes. This is a v0.1 PILOT and the intended growth path is to roughly 10-15 objects, with 2-3 instances per category rather than more one-off categories. Multiple instances of a category are what would make intra-category comparison possible; more unrelated singletons would not.
+Yes. This is still an early pilot and the intended growth path is to roughly 10-15 objects, with 2-3 instances per category rather than more one-off categories. Multiple instances of a category are what would make intra-category comparison possible; more unrelated singletons would not.
 
 Additions will be published as new versioned releases rather than by modifying files in place, so an existing download stays reproducible. The release version and each bundle's internal_format_version together identify what a given copy contains.
 

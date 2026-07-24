@@ -11,7 +11,7 @@
 [dataset]
 name = "iPhone LiDAR 360° Object Scans (pilot)"
 short_id = "lidar-object-scans"
-version = "0.1.0"
+version = "0.2.0"
 device = "iPhone 13 Pro (LiDAR), Stray Scanner app"
 
 [motivation]
@@ -62,25 +62,35 @@ constraints the sensor imposes. This is a convenience sample, not a
 representative one.
 
 The published objects are also a SELECTED sample, and this materially affects
-how the set should be read. Seven objects were captured; three were excluded
-after processing because they did not reconstruct acceptably:
+how the set should be read. Ten objects were captured and five were excluded
+after processing, so half of everything attempted did not make it in.
 
-  * a trigger spray bottle — glossy plastic over translucent liquid, on a glossy
+Four of the five failed on object properties rather than technique. All four
+passed capture screening with full 360 degree azimuth coverage and high depth
+confidence:
+
+  * a trigger spray bottle, glossy plastic over translucent liquid on a glossy
     hardwood floor. Fused into a featureless blob with the trigger handle lost.
-  * a paperback book — thin, flat, sharp-edged and dark. Depth smoothing rounded
-    its edges away; reconstructed proportions (13.4 x 12.9 x 4.3 cm) bore little
-    relation to a paperback's true shape.
-  * a small white container, roughly 9 cm on its longest axis. Reconstructed
-    10.6 cm, an error of +17.8 %, failing the +/-5 % acceptance gate.
+  * a paperback book, thin and flat with sharp edges and a dark cover. Depth
+    smoothing rounded the edges away, and the reconstructed proportions
+    (13.4 x 12.9 x 4.3 cm) bore little relation to a paperback's true shape.
+  * a small white container, roughly 9 cm on its longest axis. Reconstructed at
+    10.6 cm, an error of +17.8 %, failing the +/-5 % gate.
+  * a small cardboard carton, 12.7 cm on its longest side. Chunky enough to
+    survive as a recognisable object, but every corner and edge was rounded off
+    by depth smoothing, and it measured 13.5 cm for an error of +6.1 %.
 
-None of these was a capture error. All three passed capture screening with full
-360 degree azimuth coverage and high depth confidence. They failed on object
-properties: specularity and translucency, thin flat geometry with sharp edges,
-and insufficient size relative to the depth resolution.
+The fifth was a capture-geometry failure and is worth separating out. A dark
+ceramic mug was orbited too steeply, at a mean camera elevation of 49 degrees
+and up to 87 degrees, close to straight down. Its vertical walls were only ever
+seen at a grazing angle, so they returned poor depth and the reconstructed height
+came out at 6.9 cm against a true 11.4 cm. That one is a technique error, not a
+statement about mugs, and orbiting nearer the object's own height would likely
+fix it.
 
-Read the published objects as the subset this sensor handles well — chunky,
-opaque, larger than roughly 15 cm — and not as evidence that the method works on
-arbitrary household objects.
+Read the published objects as the subset this sensor handles well, meaning
+chunky, opaque, larger than roughly 15 cm and without sharp corners, and not as
+evidence that the method works on arbitrary household objects.
 """
 timeframe = """
 All captures were recorded over two days, 21-22 July 2026. Dates come from the
@@ -152,13 +162,19 @@ and a small number of lighting conditions. Methods tuned on it may not transfer,
 and it cannot support claims about performance "in the wild".
 
 Second, and easier to miss: the objects were selected for reconstructing well.
-Three of seven captured objects were dropped for poor reconstruction. Any
-accuracy figure computed on this set is therefore an optimistic bound, not a
-typical case, and should be reported as such.
+Five of ten captured objects were dropped, so half of everything attempted was
+discarded. Any accuracy figure computed on this set is therefore an optimistic
+bound, not a typical case, and should be reported as such.
 """
 
 [distribution]
 how = """
+TODO: paste the v0.2.0 version DOI below once the new Zenodo version draft
+exists. The concept DOI never changes, but each release mints its own version
+DOI, and a datasheet must not claim one that does not resolve. Zenodo reserves
+the DOI on the draft before publishing, so fill it in and regenerate before
+going public.
+
 Distributed through two channels. Zenodo holds the archival, citable record and
 mints the DOI that should be used in citations. Hugging Face Datasets carries a
 mirror for discoverability and convenient loading. Both hold identical content;
@@ -176,7 +192,8 @@ The VERSION DOI names one specific release, and is the one to cite for exact
 reproducibility.
 
     Concept DOI (all versions):  10.5281/zenodo.21499802
-    Version DOI (pilot v0.1.0):  10.5281/zenodo.21499803
+    Version DOI (v0.2.0):        <reserve on the new-version draft>
+    Version DOI (v0.1.0 pilot):  10.5281/zenodo.21499803
     Hugging Face mirror:         not yet created
 
 Cite this dataset as:
@@ -204,8 +221,9 @@ for correspondence only and does not indicate institutional affiliation,
 sponsorship or endorsement.
 """
 updates = """
-Yes. This is a v0.1 PILOT and the intended growth path is to roughly 10-15
-objects, with 2-3 instances per category rather than more one-off categories.
+Yes. This is still an early pilot and the intended growth path is to roughly
+10-15 objects, with 2-3 instances per category rather than more one-off
+categories.
 Multiple instances of a category are what would make intra-category comparison
 possible; more unrelated singletons would not.
 

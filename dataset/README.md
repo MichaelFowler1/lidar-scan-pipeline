@@ -1,17 +1,17 @@
 # iPhone LiDAR 360° Object Scans — pilot release
 
-**Version 0.1.0** · 4 objects · 1,019 frames ·
-1.07 GB · CC-BY-4.0 · internal format `1.1.0`
+**Version 0.2.0** · 5 objects · 1,359 frames ·
+1.40 GB · CC-BY-4.0 · internal format `1.1.0`
 
 Everyday objects captured as posed RGB-D sequences with an unmodified
 **iPhone 13 Pro** using the Stray Scanner app, handheld, in ordinary rooms. Each
 object is a complete 360° orbit with per-frame camera poses, per-frame
 intrinsics, LiDAR depth, and per-pixel confidence.
 
-> **This is a v0.1 pilot, and it is not a training set.** Four objects is orders
-> of magnitude short of what any data-driven model needs. It is intended for
-> per-scene reconstruction methods, for validating RGB-D loaders and pipelines,
-> and for depth super-resolution/completion work. See
+> **This is an early pilot, and it is not a training set.** 5
+> objects is orders of magnitude short of what any data-driven model needs. It is
+> intended for per-scene reconstruction methods, for validating RGB-D loaders and
+> pipelines, and for depth super-resolution/completion work. See
 > [DATASHEET.md](DATASHEET.md) for the full statement of intended and
 > inappropriate uses.
 
@@ -23,9 +23,10 @@ intrinsics, LiDAR depth, and per-pixel confidence.
 | [`creatine_tub_01`](creatine_tub_01/README.md) | supplement_container | 257 | 15.0 cm | +2.7 % | 290 MB |
 | [`dumbbell_spinlock_01`](dumbbell_spinlock_01/README.md) | dumbbell | 253 | 53.1 cm | -5.0 % | 266 MB |
 | [`glasses_case_01`](glasses_case_01/README.md) | glasses_case | 262 | 17.8 cm | -3.8 % | 236 MB |
+| [`xbox_controller_01`](xbox_controller_01/README.md) | game_controller | 340 | 15.2 cm | +3.0 % | 325 MB |
 
 Metric error is the reconstruction measured against a physical measurement of
-one rigid dimension, spanning -5.0 % to +2.7 %.
+one rigid dimension, spanning -5.0 % to +3.0 %.
 
 ## Load a frame in five minutes
 
