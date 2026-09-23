@@ -1,3 +1,6 @@
+# Copyright 2026 Michael Fowler
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+
 """
 export_nerfstudio.py — Write a Nerfstudio transforms.json from our normalized
 format, ready for `ns-train splatfacto`.

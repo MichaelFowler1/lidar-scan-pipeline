@@ -1,3 +1,6 @@
+# Copyright 2026 Michael Fowler
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+
 """
 verify_metric_scale.py — Confirm the depth scale WITHOUT a tape measure.
 

@@ -1,3 +1,6 @@
+# Copyright 2026 Michael Fowler
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+
 """
 make_synthetic_capture.py — Generate a FAKE Stray Scanner export for testing.
 

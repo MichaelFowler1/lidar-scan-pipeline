@@ -1,3 +1,6 @@
+# Copyright 2026 Michael Fowler
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+
 """
 stray_format.py — Single source of truth for the Stray Scanner export format
 and the coordinate/units conventions this pipeline normalizes it into.

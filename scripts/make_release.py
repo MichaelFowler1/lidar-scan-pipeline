@@ -1,3 +1,6 @@
+# Copyright 2026 Michael Fowler
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+
 """
 make_release.py — Build the v0.1.0 release: top-level README, Zenodo deposit
 structure, Hugging Face mirror layout, and host metadata.

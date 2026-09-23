@@ -1,0 +1,25 @@
+lidar-scan-pipeline
+Copyright 2026 Michael Fowler
+https://github.com/MichaelFowler1/lidar-scan-pipeline
+
+Required Notice: Copyright 2026 Michael Fowler (https://github.com/MichaelFowler1/lidar-scan-pipeline)
+
+This software is licensed under the PolyForm Noncommercial License 1.0.0 (see
+LICENSE, or https://polyformproject.org/licenses/noncommercial/1.0.0). Anyone
+who passes on a copy of any part of it has to pass on those terms, or their URL,
+and the Required Notice line above along with it.
+
+Any noncommercial purpose is free, and so is use by a charitable organization,
+educational institution, public research organization, public safety or health
+organization, environmental protection organization or government institution,
+whatever its funding. Commercial use needs a separate license from the author:
+ask through https://github.com/MichaelFowler1/lidar-scan-pipeline/issues.
+
+Third-party material in this repository keeps its own terms, which this
+license does not replace:
+
+- LICENSE-DATA-CC-BY-4.0.txt is the Creative Commons Attribution 4.0 International legal code, written by Creative Commons and dedicated to the public domain under CC0; it is the licence of the published dataset and of the dataset docs in dataset/, which stay under CC-BY-4.0.
+
+Earlier versions: every commit published before this license change was
+released under the MIT License and stays under it. The PolyForm Noncommercial
+terms cover everything after it.

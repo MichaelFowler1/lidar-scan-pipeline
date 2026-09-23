@@ -1,3 +1,6 @@
+# Copyright 2026 Michael Fowler
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+
 """
 make_datasheet.py — Generate dataset/DATASHEET.md from the packaged bundles.
 

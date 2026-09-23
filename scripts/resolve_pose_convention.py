@@ -1,3 +1,6 @@
+# Copyright 2026 Michael Fowler
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+
 """
 resolve_pose_convention.py — Decide, from real data, how Stray's odometry pose
 must be interpreted.

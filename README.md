@@ -4,7 +4,7 @@ Turn iPhone LiDAR captures into clean, verified, publishable 360° RGB-D object
 scans.
 
 [![DOI](https://img.shields.io/badge/dataset%20DOI-10.5281%2Fzenodo.21499802-blue)](https://doi.org/10.5281/zenodo.21499802)
-[![Code license: MIT](https://img.shields.io/badge/code-MIT-green)](LICENSE)
+[![License: PolyForm Noncommercial](https://img.shields.io/badge/License-PolyForm%20Noncommercial%201.0.0-blue.svg)](LICENSE)
 [![Data license: CC BY 4.0](https://img.shields.io/badge/data-CC--BY--4.0-lightgrey)](LICENSE-DATA-CC-BY-4.0.txt)
 
 This takes a recording from the [Stray Scanner](https://apps.apple.com/app/stray-scanner/id1557051662)
@@ -129,9 +129,21 @@ Built on WSL2 Ubuntu 24.04 with Python 3.12, PyTorch 2.13 and Open3D 0.19 on an
 RTX 3080. Exact versions are in `requirements.lock.txt`. Nothing here needs a
 GPU except the optional Gaussian Splatting path in `docs/`.
 
-## Licensing
+## License
 
-The code is MIT. The published dataset is CC-BY-4.0, and that text is in
+Everything in this repository from this change on is under the
+[PolyForm Noncommercial License 1.0.0](LICENSE), except the dataset material
+described below. Earlier commits were released under the MIT License and stay
+under it. In plain terms: it is free for
+any noncommercial purpose, and for schools and universities, public research
+organizations, government institutions and charities, whatever their funding.
+Commercial use needs a license from the author: ask through
+[the issue tracker](https://github.com/MichaelFowler1/lidar-scan-pipeline/issues). Anyone who
+passes on a copy has to pass on the license and the `Required Notice:` line in
+[NOTICE](NOTICE). This is a plain summary; the LICENSE file is what governs.
+
+The published dataset isn't part of this change. It stays under CC-BY-4.0, and
+so do the dataset docs in `dataset/` that ship with it. That licence text is in
 `LICENSE-DATA-CC-BY-4.0.txt`. If you use the dataset, cite it as:
 
 ```

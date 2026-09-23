@@ -1,4 +1,7 @@
 #!/usr/bin/env bash
+# Copyright 2026 Michael Fowler
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+
 # End-to-end smoke test on synthetic data. No iPhone capture required.
 set -euo pipefail
 cd "$(dirname "$0")"

@@ -1,3 +1,6 @@
+# Copyright 2026 Michael Fowler
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+
 """test_leak_guard.py — prove the publish-time path-leak guard actually fires.
 
 A guard that has only ever returned "clean" is indistinguishable from a guard

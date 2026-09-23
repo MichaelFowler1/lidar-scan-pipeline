@@ -1,3 +1,6 @@
+# Copyright 2026 Michael Fowler
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+
 """
 package_dataset.py — Build the final, publishable per-object dataset folder.
 
@@ -293,7 +296,7 @@ def main() -> None:
         shutil.copyfile(preview, out / "preview.png")
 
     (out / "metadata.json").write_text(json.dumps(meta, indent=2))
-    # The DATA is CC-BY-4.0. The repo's root LICENSE is MIT and covers the code,
+    # The DATA is CC-BY-4.0. The repo's root LICENSE (PolyForm Noncommercial 1.0.0 now; MIT before) covers the code,
     # so the bundle must take the CC-BY text explicitly, not whatever is at root.
     shutil.copyfile(root / "LICENSE-DATA-CC-BY-4.0.txt", out / "LICENSE")
 
